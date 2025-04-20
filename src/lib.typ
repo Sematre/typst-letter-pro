@@ -98,6 +98,8 @@
   
   header: none,
   footer: none,
+
+  background: none,
   
   folding-marks: true,
   hole-mark: true,
@@ -134,8 +136,10 @@
     flipped: false,
     
     margin: margin,
-    
+
     background: {
+        background
+
       if folding-marks {
         // folding mark 1
         place(top + left, dx: 5mm, dy: letter-formats.at(format).folding-mark-1-pos, line(
@@ -493,6 +497,8 @@
   header: auto,
   footer: none,
 
+  background: none,
+
   folding-marks: true,
   hole-mark: true,
   
@@ -553,10 +559,10 @@
     header = pad(
       left:   margin.left,
       right:  margin.right,
-      top:    margin.top,
+      top:    letter-formats.at(format).header-size + 5mm,
       bottom: 5mm,
       
-      align(bottom + right, header-simple(
+      align(top + right, header-simple(
         sender.name,
         if sender.address != none {
           sender.address.split(", ").join(linebreak())
@@ -580,6 +586,8 @@
     
     header: header,
     footer: footer,
+
+    background: background,
 
     folding-marks: folding-marks,
     hole-mark: hole-mark,
