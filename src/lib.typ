@@ -53,6 +53,7 @@
 /// 
 /// - folding-marks (boolean): The folding marks that will be displayed at the left margin.
 /// - hole-mark (boolean): The hole mark that will be displayed at the left margin.
+/// - additional-background (content, none): The additional background that will be displayed behind the content. Used for embedding Deutsche Post web-stamps.
 /// 
 /// - address-box (content, none): The address box that will be displayed below the header on the left.
 /// 
@@ -101,6 +102,7 @@
   
   folding-marks: true,
   hole-mark: true,
+  additional-background: none,
   
   address-box: none,
   information-box: none,
@@ -136,6 +138,8 @@
     margin: margin,
     
     background: {
+      additional-background
+
       if folding-marks {
         // folding mark 1
         place(top + left, dx: 5mm, dy: letter-formats.at(format).folding-mark-1-pos, line(
@@ -439,7 +443,7 @@
 /// 
 /// - recipient (content, none): The recipient that will be displayed below the annotations.
 /// 
-/// - stamp (boolean): This will increase the annotations box size is by two lines in order to provide more room for the postage stamp that will be displayed below the sender.
+/// - stamp (string, none): Takes a A4 web stamp PDF by Deutsche Post and embeds it into the letter. Requires Typst 0.14 or higher. This will increase the annotations box size is by two lines in order to provide more room for the postage stamp that will be displayed below the sender.
 /// - annotations (content, none): The annotations box that will be displayed below the sender (or the stamp if enabled).
 /// 
 /// - information-box (content, none): The information box that will be displayed below below the header on the right.
@@ -504,7 +508,7 @@
   
   recipient: none,
 
-  stamp: false,
+  stamp: none,
   annotations: none,
   
   information-box: none,
@@ -570,8 +574,8 @@
   let annotations-box = annotations-box(annotations)
   let recipient-box   = recipient-box(recipient)
 
-  let address-box     = address-tribox(sender-box, annotations-box, recipient-box, stamp: stamp)
-  if (annotations == none) and (stamp == false) {
+  let address-box     = address-tribox(sender-box, annotations-box, recipient-box, stamp: stamp != none)
+  if (annotations == none) and (stamp == none) {
     address-box = address-duobox(align(bottom, pad(bottom: 0.65em, sender-box)), recipient-box)
   }
   
@@ -583,6 +587,7 @@
 
     folding-marks: folding-marks,
     hole-mark: hole-mark,
+    additional-background: if stamp != none { place(top + left, image(stamp, width: 100%, height: 100%)) },
     
     address-box:     address-box,
     information-box: information-box,
@@ -590,6 +595,7 @@
     reference-signs: reference-signs,
 
     page-numbering: page-numbering,
+
     
     {
       // Add the date line, if any.
