@@ -556,7 +556,7 @@
       top:    margin.top,
       bottom: 5mm,
       
-      align(bottom + right, header-simple(
+      align(top + right, header-simple(
         sender.name,
         if sender.address != none {
           sender.address.split(", ").join(linebreak())
